@@ -1,0 +1,267 @@
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/xHeptc/Kavo-UI-Library/main/source.lua"))()
+
+local Window = Library.CreateLib("KING HUB", "Ocean")
+
+local tab = Window:NewTab("About")
+local section = tab:NewSection("About KING HUB")
+section:NewLabel("Welcome to KING HUB, the best free script hub!")
+section:NewLabel("Join our discord for more scripts and updates!")
+section:NewLabel("Made by Sawer2045")
+section:NewLabel("Enjoy the scripts!")
+
+local tab = Window:NewTab("Social Media")
+local section = tab:NewSection("Social Media")
+section:NewButton("Discord", "Join our Discord server!", function()
+    setclipboard("https://discord.gg/jQ7JQBrGuP")
+end)
+section:NewButton("YouTube", "Subscribe to our YouTube channel!", function()
+    setclipboard("https://www.youtube.com/@sam2045-gx1")
+end)
+
+
+local Tab = Window:NewTab("FUN")
+local Section = Tab:NewSection("Teleports")
+Section:NewButton("Spawn", "ButtonInfo", function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(0, 10, 0)
+end)
+Section:NewButton("High Altitude", "ButtonInfo", function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(0, 500, 0)
+end)
+Section:NewButton("Low Altitude", "ButtonInfo", function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(0, 5, 0)
+end)
+Section:NewButton("Sky", "ButtonInfo", function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(0, 1000, 0)
+end)
+Section:NewButton("Space", "ButtonInfo", function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(0, 5000, 0)
+end)
+Section:NewButton("Earth", "ButtonInfo", function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(0, 100, 0)
+end)
+Section:NewButton("Moon", "ButtonInfo", function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(0, 2000, 0)
+end)
+
+local Tab = Window:NewTab("Players")
+local Section = Tab:NewSection("Player Options")
+Section:NewSlider("WalkSpeed", "Set your WalkSpeed", 500, 16, function(s)
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = s
+end)
+Section:NewSlider("JumpPower", "Set your JumpPower", 500, 50, function(s)
+    game.Players.LocalPlayer.Character.Humanoid.JumpPower = s
+end)
+Section:NewButton("Reset WalkSpeed and JumpPower", "ButtonInfo", function()
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 16
+    game.Players.LocalPlayer.Character.Humanoid.JumpPower = 50
+end)
+Section:NewButton("Fly (Press E to toggle)(Beta Mode)", "ButtonInfo", function()
+    local T = game.Players.LocalPlayer.Character.HumanoidRootPart
+    local mouse = game.Players.LocalPlayer:GetMouse()
+    repeat wait() until mouse
+    local plr = game.Players.LocalPlayer
+    local flying = false
+    local deb = true
+    local ctrl = {f = 0, b = 0, l = 0, r = 0}
+    local lastctrl = {f = 0, b = 0, l = 0, r = 0}
+    local maxspeed = 50
+    function Fly()
+        local bg = Instance.new('BodyGyro', T)
+        bg.P = 9e4
+        bg.maxTorque = Vector3.new(9e9, 9e9, 9e9)
+        bg.cframe = T.CFrame
+        local bv = Instance.new('BodyVelocity', T)
+        bv.velocity = Vector3.new(0,0.1,0)
+        bv.maxForce = Vector3.new(9e9, 9e9, 9e9)
+        repeat wait()
+            plr.Character.Humanoid.PlatformStand = true
+            if ctrl.l + ctrl.r ~= 0 or ctrl.f + ctrl.b ~= 0 then
+                maxspeed = 50
+            elseif not (ctrl.l + ctrl.r ~= 0 or ctrl.f + ctrl.b ~= 0) and maxspeed ~= 0 then
+                maxspeed = maxspeed - 1
+            else
+                maxspeed = 0
+            end
+            if (ctrl.l + ctrl.r) ~= 0 or (ctrl.f + ctrl.b) ~= 0 then
+                bv.velocity = ((game.Workspace.CurrentCamera.CoordinateFrame.lookVector * (ctrl.f + ctrl.b)) + ((game.Workspace.CurrentCamera.CoordinateFrame * CFrame.new(ctrl.l + ctrl.r, (ctrl.f + ctrl.b) * 0.2, 0).p) - game.Workspace.CurrentCamera.CoordinateFrame.p)) * maxspeed
+                lastctrl = {f = ctrl.f, b = ctrl.b, l = ctrl.l, r = ctrl.r}
+            elseif (ctrl.l + ctrl.r) == 0 and (ctrl.f + ctrl.b) == 0 and maxspeed ~= 0 then
+                bv.velocity = ((game.Workspace.CurrentCamera.CoordinateFrame.lookVector * (lastctrl.f + lastctrl.b)) + ((game.Workspace.CurrentCamera.CoordinateFrame * CFrame.new(lastctrl.l + lastctrl.r, (lastctrl.f + lastctrl.b) * 0.2, 0).p) - game.Workspace.CurrentCamera.CoordinateFrame.p)) * maxspeed
+            else
+                bv.velocity = Vector3.new(0,0.1,0)
+            end
+            bg.cframe = game.Workspace.CurrentCamera.CoordinateFrame
+        until not flying
+        ctrl = {f = 0, b = 0, l = 0, r = 0}
+        lastctrl = {f = 0, b = 0, l = 0, r = 0}
+        maxspeed = 50 
+        bv:Destroy()
+        bg:Destroy()
+        plr.Character.Humanoid.PlatformStand = false
+    end
+    mouse.KeyDown:Connect(function(key)
+        if key:lower() == 'e' then
+            if deb then
+                deb = false
+                if flying then flying = false
+                else
+                    flying = true
+                    Fly()
+                end
+                wait(0.5)
+                deb = true
+            end
+        elseif key:lower() == 'w' then
+            ctrl.f = 1
+        elseif key:lower() == 's' then
+            ctrl.b = -1
+        elseif key:lower() == 'a' then
+            ctrl.l = -1
+        elseif key:lower() == 'd' then
+            ctrl.r = 1
+        end
+    end)
+end)
+Section:NewButton("Noclip", "ButtonInfo", function()
+    noclip = false
+    game:GetService('RunService').Stepped:connect(function()
+        if noclip then
+            game.Players.LocalPlayer.Character.Humanoid:ChangeState(11)
+        end
+    end)
+    game.Players.LocalPlayer:GetMouse().KeyDown:connect(function(key)
+        if key == "e" then
+            noclip = not noclip
+            game.Players.LocalPlayer.Character.Humanoid:ChangeState(11)
+        end
+    end)
+end)
+Section:NewButton("ESP", "ButtonInfo", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/VeinOfAllEvil/Roblox/main/UniversalESP.lua"))()
+end)
+Section:NewButton("Click Teleport", "ButtonInfo", function()
+    local mouse = game.Players.LocalPlayer:GetMouse()
+    mouse.Button1Down:connect(function()
+        if not game.Players.LocalPlayer.Character or not game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then return end
+        local pos = mouse.Hit+Vector3.new(0,3,0)
+        game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(pos.X,pos.Y,pos.Z)
+    end)
+end)
+Section:NewButton("Invisible", "ButtonInfo", function()
+    for _,v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
+        if v:IsA("Part") or v:IsA("MeshPart") or v:IsA("UnionOperation") then
+            v.Transparency = 1
+            if v.Name == "Head" then
+                if v:FindFirstChild("face") then
+                    v.face.Transparency = 1
+                end
+            end
+        elseif v:IsA("Accessory") then
+            v.Handle.Transparency = 1
+        end
+    end
+end)
+Section:NewButton("Reset Invisible", "ButtonInfo", function()
+    for _,v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
+        if v:IsA("Part") or v:IsA("MeshPart") or v:IsA("UnionOperation") then
+            v.Transparency = 0
+            if v.Name == "Head" then
+                if v:FindFirstChild("face") then
+                    v.face.Transparency = 0
+                end
+            end 
+        elseif v:IsA("Accessory") then
+            v.Handle.Transparency = 0
+        end
+    end
+end)
+
+
+local Tab = Window:NewTab("Scripts")
+local Section = Tab:NewSection("main")
+Section:NewButton("infiniteyield", "ButtonInfo", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
+end)
+Section:NewButton("CMD X", "ButtonInfo", function()
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/CMD-X/CMD-X/master/Source', true))()
+end)
+Section:NewButton("Sirius X", "ButtonInfo", function()
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/Sirius/main/source'))()
+end)
+Section:NewButton("Dex Explorer", "ButtonInfo", function()
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/axstin/rblx-scripts/master/dexexplorer.txt'))()
+end)
+Section:NewButton("Vynixius", "ButtonInfo", function()
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/Vynixius/main/source'))()
+end)
+Section:NewButton("Proxo", "ButtonInfo", function()
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/Proxo-Dev/Proxo/main/Loader.lua'))()
+end)
+Section:NewButton("Neko", "ButtonInfo", function()
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/Neko/main/source'))()
+end)
+Section:NewButton("JJSploit", "ButtonInfo", function()
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/7GrandDadPGN/VapeV4ForRoblox/main/NewMainScript.lua'))()
+end)
+Section:NewButton("Owl Hub", "ButtonInfo", function()
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/CriShoux/OwlHub/master/OwlHub.txt'))()
+end)
+Section:NewButton("Universal", "ButtonInfo", function()
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/robloxscriptsnet/Universal/main/Universal'))()
+end)
+Section:NewButton("Pet Sim X GUI", "ButtonInfo", function()
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/7GrandDadPGN/VapeV4ForRoblox/main/NewMainScript.lua'))()
+end)
+
+local Tab = Window:NewTab("Credits")
+local Section = Tab:NewSection("Credits") 
+Section:NewLabel("Script Hub made by Sawer2045")
+Section:NewLabel("Kavo UI Library made by xHeptc")
+Section:NewLabel("infiniteyield made by EdgeIY")
+Section:NewLabel("CMD X made by CMD-X Team")
+Section:NewLabel("Sirius X made by EdgeIY")
+Section:NewLabel("Dex Explorer made by axstin")
+Section:NewLabel("Vynixius made by EdgeIY")
+Section:NewLabel("Proxo made by Proxo-Dev")
+Section:NewLabel("Neko made by EdgeIY")
+Section:NewLabel("JJSploit made by 7GrandDadPGN")
+Section:NewLabel("Owl Hub made by CriShoux")
+Section:NewLabel("Universal made by robloxscriptsnet")
+Section:NewLabel("Pet Sim X GUI made by 7GrandDadPGN")
+Section:NewLabel("And all the other script creators!")
+Section:NewLabel("Thank you for using KING HUB!")
+
+local Tab = Window:NewTab("Settings")
+local Section = Tab:NewSection("Settings")
+Section:NewKeybind("Toggle UI", "ButtonInfo", Enum.KeyCode.RightControl, function()
+    Library:ToggleUI()
+end)
+Section:NewButton("Destroy UI", "ButtonInfo", function()
+    Library:Destroy()
+end)
+section:NewColorPicker("UI Color", "ButtonInfo", Color3.fromRGB(255,255,255), function(color)
+    Library:ChangeColor(color)
+end)
+
+local tab = Window:NewTab("Theme")
+local section = tab:NewSection("Select Theme")
+section:NewButton("Dark Theme", "ButtonInfo", function()
+    Library:ChangeTheme("Dark")
+end)
+section:NewButton("Light Theme", "ButtonInfo", function()
+    Library:ChangeTheme("Light")
+end)
+
+local Tab = Window:NewTab("Info")
+local Section = Tab:NewSection("Info")
+Section:NewLabel("Thanks for using KING HUB!")
+Section:NewLabel("Join our Discord for more scripts and updates!")
+Section:NewButton("Discord", "Join our Discord server!", function()
+    setclipboard("https://discord.gg/jQ7JQBrGuP")
+end)
+Section:NewButton("YouTube", "Subscribe to our YouTube channel!", function()
+    setclipboard("https://www.youtube.com/@sam2045-gx1")
+end)
+Section:NewLabel("Made by Sawer2045")
+Section:NewLabel("Enjoy the scripts!")
+
